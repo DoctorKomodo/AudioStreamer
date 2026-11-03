@@ -18,15 +18,15 @@
 - Keep `MessageBox` as the WPF type and fully-qualify WinForms types (the `UseWindowsForms` global using is active).
 
 Build command used throughout:
-`dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+`dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 
 ---
 
 ### Task 1: `DiagnosticsLog` — off-thread rolling file writer
 
 **Files:**
-- Create: `c:\Users\Andreas\Repos\AudioStreamer\DiagnosticsLog.cs`
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\.gitignore`
+- Create: `<repo-root>\DiagnosticsLog.cs`
+- Modify: `<repo-root>\.gitignore`
 
 **Interfaces:**
 - Produces: `public sealed class DiagnosticsLog { public DiagnosticsLog(string path); public void Log(string line); }`. `Log` timestamps + enqueues, never touches disk on the caller's thread. Consumed by Task 3.
@@ -120,7 +120,7 @@ diagnostics.1.log
 
 - [ ] **Step 3: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 4: Manual check**
@@ -130,8 +130,8 @@ No behaviour yet (wired in Task 3). Build success is the deliverable.
 - [ ] **Step 5: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add DiagnosticsLog.cs .gitignore
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add off-thread rolling DiagnosticsLog" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add DiagnosticsLog.cs .gitignore
+git -C "<repo-root>" commit -m "Add off-thread rolling DiagnosticsLog" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -139,7 +139,7 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add off-thread rolling 
 ### Task 2: `DiagnosticsSnapshot` record + formatters
 
 **Files:**
-- Create: `c:\Users\Andreas\Repos\AudioStreamer\DiagnosticsSnapshot.cs`
+- Create: `<repo-root>\DiagnosticsSnapshot.cs`
 
 **Interfaces:**
 - Produces: `public readonly record struct DiagnosticsSnapshot(bool IsReceiver, double BacklogMs, int PacketsPerSec, long KbPerSec, int OverflowPerSec, int ResyncPerSec)` with `string ToLogLine()` and `string ToCompactLine()`. Consumed by Tasks 3 and 4.
@@ -173,7 +173,7 @@ namespace AudioStreamer
 
 - [ ] **Step 2: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 3: Manual check**
@@ -183,8 +183,8 @@ No behaviour yet. Build success is the deliverable.
 - [ ] **Step 4: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add DiagnosticsSnapshot.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add DiagnosticsSnapshot with log/compact formatters" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add DiagnosticsSnapshot.cs
+git -C "<repo-root>" commit -m "Add DiagnosticsSnapshot with log/compact formatters" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -192,7 +192,7 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add DiagnosticsSnapshot
 ### Task 3: Wire diagnostics into `AudioStreamerLogic`
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\AudioStreamerLogic.cs`
+- Modify: `<repo-root>\AudioStreamerLogic.cs`
 
 **Interfaces:**
 - Consumes: `DiagnosticsLog` (Task 1), `DiagnosticsSnapshot` (Task 2).
@@ -342,7 +342,7 @@ Then change the receiver's remaining `Console.WriteLine` calls to `LogLine` (fou
 
 - [ ] **Step 5: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`. (There should be no `Console.WriteLine` left in `AudioStreamerLogic.cs`.)
 
 - [ ] **Step 6: Manual check — file is written**
@@ -352,8 +352,8 @@ Two-instance loopback. Create a sender config in a temp dir (`Mode` 0, `HostName
 - [ ] **Step 7: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add AudioStreamerLogic.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Route diagnostics through DiagnosticsLog and a Diagnostics event" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add AudioStreamerLogic.cs
+git -C "<repo-root>" commit -m "Route diagnostics through DiagnosticsLog and a Diagnostics event" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -361,8 +361,8 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Route diagnostics throu
 ### Task 4: Live readout in `MainWindow`
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml`
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml`
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: `audioStreamerLogic.Diagnostics` event and `DiagnosticsSnapshot.ToCompactLine()` (Tasks 2–3).
@@ -419,7 +419,7 @@ In `Window_Closing`, before `trayIcon?.Dispose();`, add:
 
 - [ ] **Step 5: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 6: Manual check — live readout**
@@ -429,8 +429,8 @@ Run a visible receiver (`StartMinimized` false) and a separate sender targeting 
 - [ ] **Step 7: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add MainWindow.xaml MainWindow.xaml.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Show live diagnostics readout under the status line" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add MainWindow.xaml MainWindow.xaml.cs
+git -C "<repo-root>" commit -m "Show live diagnostics readout under the status line" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -438,7 +438,7 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Show live diagnostics r
 ### Task 5: Documentation
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\CLAUDE.md`
+- Modify: `<repo-root>\CLAUDE.md`
 
 **Interfaces:** none (docs only).
 
@@ -458,12 +458,12 @@ The receive loop and the sender's `DataAvailable` handler build a `DiagnosticsSn
 
 - [ ] **Step 2: Build (sanity) and commit**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add CLAUDE.md
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Document diagnostics logging and live readout" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add CLAUDE.md
+git -C "<repo-root>" commit -m "Document diagnostics logging and live readout" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---

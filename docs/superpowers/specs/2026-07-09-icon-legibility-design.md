@@ -4,7 +4,7 @@
 **Status:** Approved
 
 Ports the icon system built for AudioLeash
-(`C:\Users\Andreas\Repos\AudioLeash`, PR #15) to AudioStreamer.
+(`<AudioLeash repo>`, PR #15) to AudioStreamer.
 
 ## Problem
 

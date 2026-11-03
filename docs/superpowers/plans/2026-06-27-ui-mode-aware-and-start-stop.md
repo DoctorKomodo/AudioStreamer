@@ -17,14 +17,14 @@
 - Do not reintroduce `Console.ReadKey` loops; existing `Console.WriteLine` diagnostics stay.
 
 Build command used throughout:
-`dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+`dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 
 ---
 
 ### Task 1: Logic layer — `SaveConfig()`, `IsRunning`, guarded `Start()`
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\AudioStreamerLogic.cs`
+- Modify: `<repo-root>\AudioStreamerLogic.cs`
 
 **Interfaces:**
 - Produces: `public bool IsRunning { get; private set; }`, `public void SaveConfig()`, and a `Start()` that no-ops when already running and cleans up + rethrows on failure. Consumed by the code-behind in Tasks 4–5.
@@ -105,7 +105,7 @@ In `Stop()`, after the final `cts = null;` line, add:
 
 - [ ] **Step 5: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 6: Manual check**
@@ -117,7 +117,7 @@ No behavioural change yet (UI doesn't call the new members). Build success is th
 ### Task 2: Layout restructure + remove placeholder style (`MainWindow.xaml`)
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml`
+- Modify: `<repo-root>\MainWindow.xaml`
 
 **Interfaces:**
 - Produces named containers `SettingsPanel`, `SenderPanel`, `ReceiverPanel`, and `StatusText`; removes `PlaceholderTextBoxStyle`. Consumed by Tasks 3–5. The `ModeComboBox` `SelectionChanged` wiring is intentionally deferred to Task 3 so this task compiles on its own.
@@ -190,12 +190,12 @@ Replace the whole file with:
 
 - [ ] **Step 2: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`. (`StartButton_Click` / `StopButton_Click` handlers already exist in the code-behind.)
 
 - [ ] **Step 3: Manual check — blanking fixed**
 
-Run: `dotnet run --project "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj"`
+Run: `dotnet run --project "<repo-root>\AudioStreamer.csproj"`
 - All fields show their config values on launch.
 - Click into a field, type, click another field: **the typed value stays** (no blanking).
 - Both Sender and Receiver fields are visible for now (toggle comes in Task 3).
@@ -206,8 +206,8 @@ Close the app.
 ### Task 3: Mode-aware panel visibility (`MainWindow.xaml` + `MainWindow.xaml.cs`)
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml` (add `SelectionChanged` to `ModeComboBox`)
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml` (add `SelectionChanged` to `ModeComboBox`)
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: `SenderPanel`, `ReceiverPanel`, `ModeComboBox` (Task 2).
@@ -250,7 +250,7 @@ At the end of `PopulateUIFromConfig()`, add:
 
 - [ ] **Step 4: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 5: Manual check — fields toggle by mode**
@@ -262,7 +262,7 @@ Run the app. With Mode = Receiver, only Port + the three Receiver fields show; H
 ### Task 4: Input hardening + persistence on close (`MainWindow.xaml.cs`)
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: `AudioStreamerLogic.SaveConfig()`, `Stop()` (Task 1).
@@ -319,7 +319,7 @@ Then add the handler method to the class:
 
 - [ ] **Step 4: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 5: Manual check — persistence across restart**
@@ -331,7 +331,7 @@ Run the app. Change Port (e.g. to `6000`) and a Receiver field, then close the w
 ### Task 5: Start/Stop running-state + crash-proof start (`MainWindow.xaml.cs`)
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: `AudioStreamerLogic.Start()` (guarded, may throw), `Stop()`, `SaveConfig()`, `CurrentConfig` (Task 1); `SettingsPanel`, `StatusText`, `StartButton`, `StopButton` (Task 2).
@@ -391,7 +391,7 @@ In the `MainWindow()` constructor, after the `this.Closing += Window_Closing;` l
 
 - [ ] **Step 4: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 5: Manual check — full Start/Stop behaviour**

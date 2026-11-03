@@ -14,6 +14,8 @@
     <Authors>AudioStreamer</Authors>
     <Description>Streams system audio between two machines over UDP on a LAN</Description>
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- Rewrite the build machine's source/PDB paths so they never get baked into shipped binaries. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
   </PropertyGroup>
 
   <ItemGroup>

@@ -17,14 +17,14 @@
 - Do not store the start-with-windows state in `config.json` — it is registry-backed only.
 
 Build command used throughout:
-`dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+`dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 
 ---
 
 ### Task 1: Enable WinForms interop + embed the tray icon
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj`
+- Modify: `<repo-root>\AudioStreamer.csproj`
 
 **Interfaces:**
 - Produces: WinForms types available to the app; `Resources\icon.ico` embedded in the assembly (logical name ends with `icon.ico`). Consumed by Task 3.
@@ -48,7 +48,7 @@ And add a new `<ItemGroup>` after the `PackageReference` group:
 
 - [ ] **Step 2: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 3: Manual check**
@@ -58,8 +58,8 @@ No behavioural change. Build success is the deliverable.
 - [ ] **Step 4: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add AudioStreamer.csproj
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Enable WinForms interop and embed tray icon" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add AudioStreamer.csproj
+git -C "<repo-root>" commit -m "Enable WinForms interop and embed tray icon" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -67,7 +67,7 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Enable WinForms interop
 ### Task 2: `StartupService` (HKCU Run-key wrapper)
 
 **Files:**
-- Create: `c:\Users\Andreas\Repos\AudioStreamer\StartupService.cs`
+- Create: `<repo-root>\StartupService.cs`
 
 **Interfaces:**
 - Produces: `public sealed class StartupService` with `bool IsEnabled { get; }`, `void Enable(string exePath)`, `void Disable()`. Value name `AudioStreamer` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. Consumed by Task 5.
@@ -122,7 +122,7 @@ namespace AudioStreamer
 
 - [ ] **Step 2: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 3: Manual check**
@@ -132,8 +132,8 @@ No UI yet; it's wired in Task 5. Build success is the deliverable.
 - [ ] **Step 4: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add StartupService.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add StartupService for HKCU Run-key management" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add StartupService.cs
+git -C "<repo-root>" commit -m "Add StartupService for HKCU Run-key management" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -141,7 +141,7 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add StartupService for 
 ### Task 3: Tray icon, minimize-to-tray, restore, exit
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: embedded `icon.ico` (Task 1).
@@ -277,12 +277,12 @@ with (adds the tray tooltip line):
 
 - [ ] **Step 4: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 5: Manual check**
 
-Run: `dotnet run --project "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj"`
+Run: `dotnet run --project "<repo-root>\AudioStreamer.csproj"`
 - A tray icon appears (notification area). Hovering shows `AudioStreamer — Idle`.
 - Click the window's **minimize** button → window disappears from the taskbar; tray icon stays.
 - **Double-click** the tray icon (or right-click → Show AudioStreamer) → window returns.
@@ -291,8 +291,8 @@ Run: `dotnet run --project "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.c
 - [ ] **Step 6: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add MainWindow.xaml.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add tray icon with minimize-to-tray and exit" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add MainWindow.xaml.cs
+git -C "<repo-root>" commit -m "Add tray icon with minimize-to-tray and exit" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -300,7 +300,7 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add tray icon with mini
 ### Task 4: Refactor Start into `StartSession`; start-minimized auto-start
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: `trayIcon` (Task 3), `audioStreamerLogic.IsRunning`, `audioStreamerLogic.CurrentConfig.StartMinimized`.
@@ -378,7 +378,7 @@ with:
 
 - [ ] **Step 3: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 4: Manual check**
@@ -392,8 +392,8 @@ Then set `StartMinimized` back to `false` and confirm a normal launch shows the 
 - [ ] **Step 5: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add MainWindow.xaml.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Auto-start session and dock to tray when Start Minimized is set" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add MainWindow.xaml.cs
+git -C "<repo-root>" commit -m "Auto-start session and dock to tray when Start Minimized is set" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -401,8 +401,8 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Auto-start session and 
 ### Task 5: "Start with Windows" checkbox + layout move
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml`
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\MainWindow.xaml.cs`
+- Modify: `<repo-root>\MainWindow.xaml`
+- Modify: `<repo-root>\MainWindow.xaml.cs`
 
 **Interfaces:**
 - Consumes: `StartupService` (Task 2).
@@ -490,7 +490,7 @@ Add to the `MainWindow` class:
 
 - [ ] **Step 5: Build**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 - [ ] **Step 6: Manual check**
@@ -502,8 +502,8 @@ Untick it → the property is gone. Start a session and confirm both startup che
 - [ ] **Step 7: Commit**
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add MainWindow.xaml MainWindow.xaml.cs
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add Start with Windows toggle and move startup options out of the lock" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add MainWindow.xaml MainWindow.xaml.cs
+git -C "<repo-root>" commit -m "Add Start with Windows toggle and move startup options out of the lock" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
@@ -511,9 +511,9 @@ git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add Start with Windows 
 ### Task 6: Installer startup task + documentation
 
 **Files:**
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\installer\AudioStreamer.iss`
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\CLAUDE.md`
-- Modify: `c:\Users\Andreas\Repos\AudioStreamer\README.md`
+- Modify: `<repo-root>\installer\AudioStreamer.iss`
+- Modify: `<repo-root>\CLAUDE.md`
+- Modify: `<repo-root>\README.md`
 
 **Interfaces:**
 - Consumes: nothing (final task). The `[Registry]` value must match `StartupService` (name `AudioStreamer`, quoted exe path).
@@ -549,7 +549,7 @@ Root: HKCU; \
 - [ ] **Step 2: Verify the installer compiles**
 
 Run (publish already exists from prior builds; this compiles just the script):
-`& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "c:\Users\Andreas\Repos\AudioStreamer\installer\AudioStreamer.iss"`
+`& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "<repo-root>\installer\AudioStreamer.iss"`
 Expected: `Successful compile`.
 
 - [ ] **Step 3: Update CLAUDE.md**
@@ -572,12 +572,12 @@ Minimizing the window sends AudioStreamer to the **system tray** (double-click t
 
 - [ ] **Step 5: Build (sanity) and commit**
 
-Run: `dotnet build "c:\Users\Andreas\Repos\AudioStreamer\AudioStreamer.csproj" -c Debug`
+Run: `dotnet build "<repo-root>\AudioStreamer.csproj" -c Debug`
 Expected: `0 Warning(s) / 0 Error(s)`.
 
 ```bash
-git -C "c:\Users\Andreas\Repos\AudioStreamer" add installer/AudioStreamer.iss CLAUDE.md README.md
-git -C "c:\Users\Andreas\Repos\AudioStreamer" commit -m "Add installer startup task and document tray/startup behaviour" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
+git -C "<repo-root>" add installer/AudioStreamer.iss CLAUDE.md README.md
+git -C "<repo-root>" commit -m "Add installer startup task and document tray/startup behaviour" -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 ```
 
 ---
